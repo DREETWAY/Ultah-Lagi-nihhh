@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise For You 🌷</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--text:#87566b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:'DM Sans',sans-serif;color:var(--text);background:linear-gradient(135deg,#fff1f5,#f9dfeb,#f8e9f5);overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+#particles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.petal{position:absolute;top:-40px;animation:fall linear forwards;opacity:.7}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+.screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:80px 18px 90px;position:relative;z-index:1}
+.screen.active{display:flex;animation:appear .7s ease}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.card{width:100%;max-width:480px;padding:38px 27px;text-align:center;background:rgba(255,255,255,.78);backdrop-filter:blur(15px);border:1px solid white;border-radius:28px;box-shadow:0 15px 50px #d88fae35}
+.small{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#bd829a}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.2;margin:20px 0}
+h2{font-size:28px;margin:15px 0}
+p{font-size:14px;line-height:1.9;color:#946d7e}
+.flower{font-size:75px;margin:22px 0;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(5deg)}}
+.divider{width:55px;height:2px;background:#edb2c6;margin:22px auto}
+.btn{border:none;background:linear-gradient(120deg,#e995b1,#d77d9d);color:white;padding:14px 24px;border-radius:40px;margin-top:25px;font-size:14px;box-shadow:0 7px 18px #db8aa955;transition:.3s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 25px #db8aa977}
+.btn:active{transform:scale(.96)}
+.envelope{font-size:90px;margin:22px;cursor:pointer;display:inline-block;animation:float 2s infinite;transition:.3s}
+.envelope:hover{transform:scale(1.12) rotate(-8deg)}
+.letter{background:#fffaf7;border:1px solid #f4dce2;border-radius:18px;padding:25px 20px;text-align:left;margin-top:20px;box-shadow:inset 0 0 25px #f9e5e5;animation:appear .6s ease}
+.letter p{margin-bottom:13px}
+.signature{text-align:right;font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#c57c97}
+.hidden{display:none !important}
+.cake{font-size:100px;margin:25px;cursor:pointer;transition:.3s}
+.cake:hover{transform:scale(1.1)}
+.final-text{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:#c47796;margin-top:20px}
+.counter{margin-top:28px;font-size:11px;letter-spacing:2px;color:#bd849b}
+.progress{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.dot{width:7px;height:7px;background:#edc6d5;border-radius:50%}
+.dot.active{background:#d77d9d;width:20px;border-radius:10px}
+.music{position:fixed;right:18px;bottom:18px;z-index:10;background:white;border:1px solid #f2d1df;padding:12px 17px;border-radius:30px;color:#b66e8b;font-size:12px;box-shadow:0 5px 20px #d88fae33}
+.heart{position:fixed;z-index:20;pointer-events:none;animation:pop 1.8s forwards}
+@keyframes pop{0%{transform:translateY(0) scale(.5);opacity:1}100%{transform:translateY(-160px) scale(1.8);opacity:0}}
+.memory{text-align:left;background:#fffaf7;border:1px solid #f4dce2;border-radius:18px;padding:22px 20px;margin-top:6px;box-shadow:inset 0 0 25px #f9e5e5}
+.memory p{margin-bottom:13px}
+.memory p:last-child{margin-bottom:0}
+@media(max-width:400px){.card{padding:32px 19px}}
+</style>
+</head>
+<body>
+
+
+<!-- HALAMAN 1: OPENING -->
+<section class="screen active" id="page1">
+<div class="card">
+    <div class="small">A little surprise for you</div>
+    <div class="flower">🌷</div>
+    <h1>Hey, Birthday Girl!</h1>
+    <p>
+        Kau buka ini di kamar kan? 
+        KAN???
+        <br><br>
+        Bukan di Kantor kan???. 
+    </p>
+    <div class="divider"></div>
+    <p>Lanjut, pencet tombol bawah</p>
+    <button class="btn" onclick="nextPage(2)">Open Your Surprise ✉️</button>
+    <div class="counter">01 — A Little Surprise</div>
+    <div class="progress"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+</div>
+</section>
+
+<!-- HALAMAN 2: LETTER -->
+<section class="screen" id="page2">
+<div class="card">
+    <div class="small">Something special inside</div>
+    <div class="flower"><svg viewBox="0 0 120 150" width="105" height="131" role="img" aria-label="Iced matcha latte">
+<defs>
+<clipPath id="glass2"><path d="M28 30H92L84 136Q83 142 77 142H43Q37 142 36 136Z"/></clipPath>
+<linearGradient id="mg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5cb6f"/><stop offset="1" stop-color="#6c9a3f"/></linearGradient>
+</defs>
+<g clip-path="url(#glass2)">
+<rect x="20" y="40" width="90" height="110" fill="url(#mg2)"/>
+<path d="M20 92Q40 80 60 92T100 92V150H20Z" fill="#f4f1e3"/>
+<path d="M20 92Q40 80 60 92T100 92V99Q80 108 60 99T20 99Z" fill="#cfe2ae" opacity=".8"/>
+<rect x="38" y="48" width="24" height="24" rx="5" fill="#fff" opacity=".4" transform="rotate(-14 50 60)"/>
+<rect x="62" y="58" width="22" height="22" rx="5" fill="#fff" opacity=".35" transform="rotate(12 73 69)"/>
+<rect x="44" y="104" width="20" height="20" rx="4" fill="#fff" opacity=".6" transform="rotate(8 54 114)"/>
+</g>
+<path d="M28 30H92L84 136Q83 142 77 142H43Q37 142 36 136Z" fill="none" stroke="#c98fa8" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="60" cy="30" rx="32" ry="4" fill="#fff" fill-opacity=".5" stroke="#c98fa8" stroke-width="2"/>
+<line x1="74" y1="4" x2="62" y2="112" stroke="#f1a6c0" stroke-width="6" stroke-linecap="round"/>
+<path d="M96 40q14-8 18 6q-12 6-18-6z" fill="#8bb55a"/>
+</svg></div>
+    <h1>A Letter For You</h1>
+    <p>Aku dk pinter ngerencanai ultah sih.</p>
+
+    <div class="envelope" onclick="openLetter()">✉️</div>
+    <p>Sentuh amplopnya untuk membuka surat.</p>
+
+    <div id="letter" class="letter hidden">
+        <h2>Dear Alexsa</h2>
+        <p>Selamat ulang tahun yang ke-21, ya, Alexsa! 🎂</p>
+        <p>
+            Semoga keinginanmu tahun depan tercapai.
+            Semoga dirimu bisa mendapatkan pekerjaan setelah wisuda
+            dan keluar dengan IPK 3,8.
+        </p>
+        <p>
+            Semoga sinusmu tidak bertambah parah.
+            Semoga asam lambungmu tidak menyusahimu lagi.
+        </p>
+    </div>
+
+    <button class="btn" onclick="nextPage(3)">Next Surprise 🌸</button>
+    <div class="counter">02 — A Little Letter</div>
+    <div class="progress"><span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+</div>
+</section>
+
+<!-- HALAMAN 3: FLASHDISK -->
+<section class="screen" id="page3">
+<div class="card">
+    <div class="small">Sebelum kita wisuda</div>
+    <div class="flower">💾</div>
+    <h1>Isi Flashdisk Ini 💾</h1>
+
+    <div class="memory">
+        <p>
+            Seperti yang kubilang, ini hari ulang tahunmu yang terakhir
+            yang bisa kuucapi. Kito dak bakal pernah samo lagi setelah kito wisuda.
+        </p>
+        <p>
+            File yang ado di flashdisk ini nunjuki perjuangan kau selamo ini di kampus,
+            mulai dari Excel kinetika reaksi. Itu Excel pertamo yang aku ajarin ke kau.
+        </p>
+        <p>
+            Aku masih inget, ado suatu minggu dak masuk, lalu minggu depannyo
+            aku ngajari kau Excel untuk perhitungan kinetika reaksi.
+            Hmm, lamo nian itu, ya. Tahun 2024.
+        </p>
+        <p>
+            Dan lihatlah dirimu sekarang, sudah lebih baik dibanding hari itu.
+        </p>
+        <p>
+            Aku selalu inget waktu kau nangis pas pembagian KHS,
+            dan aku dak pernah lupoinnyo.
+        </p>
+    </div>
+
+    <p class="final-text">Kau sudah berjuang dengan baik.</p>
+
+    <button class="btn" onclick="nextPage(4)">Wait... One More Thing 🤭</button>
+    <div class="counter">03 — Flashdisk</div>
+    <div class="progress"><span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+</div>
+</section>
+
+<!-- HALAMAN 4: SEMESTER 8 -->
+<section class="screen" id="page4">
+<div class="card">
+    <div class="small">Sebelum semester 8</div>
+    <div class="flower">✈️</div>
+    <h1>Sebentar Lagi Sarjana</h1>
+    <div class="memory">
+        <p>
+            Aku masih inget pas kau ngomong kalau kau nak berhenti kuliah,
+            pengen jadi pramugari. Yap, lihat sekarang, bentar lagi jadi sarjana teknik.
+        </p>
+        <p>
+            Walaupun mungkin di semester 8 kito dak sekelompok,
+            bukan berarti aku dak peduli dengan kau lagi.
+            Progress kau sudah berjalan bagus dari pertamo kali aku ngajari kau.
+        </p>
+        <p>
+            Dan mungkin di semester 8 lah aku pengen lihat kau ngelakuinnyo sendiri,
+            kareno aku selalu yakin pasti ado orang yang lebih biso ngajari kau dibanding aku.
+        </p>
+        <p>
+            Semester 8 waktunya kito adaptasi atas apo yang bakal terjadi
+            setelah kito wisuda.
+        </p>
+    </div>
+    <button class="btn" onclick="nextPage(5)">Lanjut ✈️</button>
+    <div class="counter">04 — Semester 8</div>
+    <div class="progress"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+</div>
+</section>
+
+<!-- HALAMAN 5: SATU HAL YANG SALAH -->
+<section class="screen" id="page5">
+<div class="card">
+    <div class="small">Satu hal</div>
+    <div class="flower">🌅</div>
+    <h1>Satu Hal Yang Mungkin Kau Salah</h1>
+    <div class="memory">
+        <p>Kau pernah ngomong, "Kito musuhan, abes tu temenan lagi."</p>
+        <p>Kau tau, itu salah.</p>
+        <p class="final-text" style="font-size:17px;margin:4px 0 14px">We'll never be enemies.</p>
+        <p>Aku lebih seneng nyebutnyo "jaga jarak" terhadap suatu perasaan yang disebut "cinta".</p>
+        <p class="final-text" style="font-size:17px;margin:4px 0 14px">Maybe we'll never be lovers, but...</p>
+        <p style="font-style:italic">
+            I'll always be grateful that, in a world full of strangers, I got the chance to know you.
+            Even if I can't call you mine, a part of me will always be happy that you existed in my story.
+
+            jangan kangen samo aku yoo, kalu kau dk ketemu ak lagi hahaha
+        </p>
+    </div>
+    <button class="btn" onclick="nextPage(6)">Kau tau, kau di mato ak kek ap?</button>
+    <div class="counter">05 — Satu Hal</div>
+    <div class="progress"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+</div>
+</section>
+
+<!-- HALAMAN 6: MATCHA -->
+<section class="screen" id="page6">
+<div class="card">
+    <div class="small">Kalau kau penasaran</div>
+    <div class="flower">🍃</div>
+    <h1>Kenapa Matcha?</h1>
+    <div class="memory">
+        <p>
+            Mungkin kau bingung, ngapo di halaman sebelumnyo ado gambar matcha.
+        </p>
+        <p>
+            Kareno kek itulah aku deskripsiin kau. Matcha: bikin tenang dan manis.
+            Wkwkwk.
+        </p>
+    </div>
+    <p class="final-text">Tenang dan manis, kayak matcha.</p>
+    <button class="btn" onclick="nextPage(7)">Discover The Last Surprise</button>
+    <div class="counter">06 — Matcha</div>
+    <div class="progress"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+</div>
+</section>
+
+<!-- HALAMAN 7: FINAL SURPRISE -->
+<section class="screen" id="page7">
+<div class="card">
+    <div class="small">One last surprise</div>
+    <h1>Make A Wish! ✨</h1>
+    <div class="cake" onclick="blowCandle()">🎂</div>
+    <p id="cakeText">
+        Sebelum selesai, jangan lupa buat satu permohonan.
+        <br><br>
+        Klik kuenya untuk meniup lilin!
+    </p>
+
+    <div id="wish" class="hidden">
+        <div class="divider"></div>
+        <h2>Yay! Happy Birthday! 🎉</h2>
+        <p>Semoga semua doa baikmu segera menjadi kenyataan.</p>
+        <div class="flower">💐</div>
+        <p class="final-text">Stay pretty, stay happy, and keep smiling!</p>
+        <h2 style="margin-top:20px">Once Again, Happy Birthday!</h2>
+    </div>
+
+    <button class="btn" onclick="celebrate()">Rayakan Sekarang 🎉</button>
+    <div class="counter">07 — Make A Wish</div>
+    <div class="progress"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span></div>
+</div>
+</section>
+
+<!-- HALAMAN 8: LACI -->
+<section class="screen" id="page8">
+<div class="card">
+    <div class="small">Satu hal lagi</div>
+    <div class="flower">🗝️</div>
+    <h1>Cek Laci Kau</h1>
+    <div class="memory">
+        <p>Kalau aku jadi kau, aku harusnyo cek isi dalem laci nomor 2 di meja kau.</p>
+    </div>
+    <p class="final-text">Happy Birthday, Alexsa.</p>
+    <div class="counter">08 — Laci Nomor 2</div>
+    <div class="progress"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span></div>
+</div>
+</section>
+
+<!-- MUSIC PLAYER -->
+<button class="music" onclick="toggleMusic()" id="musicBtn">♫ Play Music</button>
+<audio id="song" loop>
+    <source src="HBD1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function nextPage(n){
+    document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    hearts(5);
+}
+
+function openLetter(){
+    document.getElementById('letter').classList.remove('hidden');
+    hearts(15);
+}
+
+const song=document.getElementById('song');
+function toggleMusic(){
+    const btn=document.getElementById('musicBtn');
+    if(song.paused){
+        song.play().then(()=>{btn.innerHTML='♫ Pause Music'})
+        .catch(()=>{alert('Periksa file lagu.mp3 terlebih dahulu.')});
+    }else{
+        song.pause();
+        btn.innerHTML='♫ Play Music';
+    }
+}
+
+function hearts(amount){
+    for(let i=0;i<amount;i++){
+        setTimeout(()=>{
+            const h=document.createElement('div');
+            h.className='heart';
+            h.innerHTML=['🌸','🦋','🌷','✨','🎈'][Math.floor(Math.random()*5)];
+            h.style.left=Math.random()*90+'vw';
+            h.style.top=(40+Math.random()*45)+'vh';
+            h.style.fontSize=(20+Math.random()*20)+'px';
+            document.body.appendChild(h);
+            setTimeout(()=>h.remove(),1800);
+        },i*70);
+    }
+}
+
+
+
+let candleBlown=false;
+function blowCandle(){
+    if(candleBlown)return;
+    candleBlown=true;
+    document.querySelector('.cake').innerHTML='🎉';
+    document.getElementById('cakeText').innerHTML='Yeay! Lilinnya berhasil ditiup!';
+    document.getElementById('wish').classList.remove('hidden');
+    hearts(35);
+}
+
+let celebrated=false;
+function celebrate(){
+    const btn=document.querySelector('#page7 .btn');
+    if(celebrated){nextPage(8);return;}
+    celebrated=true;
+    hearts(70);
+    btn.innerHTML='Satu Hal Lagi 🗝️';
+}
+</script>
+</body>
+</html>
